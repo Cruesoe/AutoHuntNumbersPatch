@@ -13,13 +13,18 @@
 - Optional setting: move Auto Hunt's toggle+cog to the bottom of the Wildlife tab, regardless of whether Numbers is installed.
 - Numbers compatibility: if Numbers is also loaded, Auto Hunt's toggle+cog and Auto Tame's settings button are redrawn on Numbers' wild animals table (bottom-right and bottom-left respectively) so Numbers' tab buttons no longer cover them.
 
-Auto Hunt, Auto Tame, and Numbers are each optional — this mod only adds the tweaks for whichever of them you have loaded.</description>
+Requires Auto Hunt. Auto Tame and Numbers are optional — this mod only adds their tweaks when they're loaded.</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
       <displayName>Harmony</displayName>
       <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
       <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+    <li>
+      <packageId>Snues.AutoHunt</packageId>
+      <displayName>Auto Hunt</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3736199031</steamWorkshopUrl>
     </li>
   </modDependencies>
   <loadAfter>

@@ -1,2 +1,17 @@
-Adds quick settings access.
-Puts the auto hint tick box on the bottom right if Numbers is active, or if you choose in the options.
+[b]Small UI tweaks for Auto Hunt and Auto Tame: a quick settings button, and controls that stay visible with Numbers.[/b]
+
+[h2]Features[/h2]
+[list]
+[*]Adds a settings cog next to Auto Hunt's toggle, so you can open its options without digging through the mod list.
+[*]With Numbers loaded, Auto Hunt's toggle and cog are drawn at the bottom right of Numbers' wild animals table, where Numbers' tab buttons no longer cover them.
+[*]With Numbers and Auto Tame loaded, Auto Tame's settings button is drawn at the bottom left of the same table.
+[/list]
+
+[h2]Settings[/h2]
+[list]
+[*][b]Always show Auto Hunt controls at the bottom[/b]: moves Auto Hunt's toggle and cog to the bottom of the Wildlife tab even when Numbers isn't loaded. Off by default.
+[/list]
+
+[h2]Compatibility[/h2]
+Requires Auto Hunt. Auto Tame and Numbers are optional; their tweaks only apply when they're loaded.
+Safe to add to an existing save.

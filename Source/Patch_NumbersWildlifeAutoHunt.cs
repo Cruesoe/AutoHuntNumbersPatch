@@ -102,7 +102,7 @@ public static class Patch_NumbersWildlifeAutoHunt
         if (settings == null || autoHuntEnabledField == null)
             return;
 
-        var enabled = (bool)autoHuntEnabledField.GetValue(settings);
+        var enabled = autoHuntEnabledField.GetValue(settings) is true;
         var before = enabled;
 
         var font = Text.Font;

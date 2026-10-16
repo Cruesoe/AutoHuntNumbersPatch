@@ -3,7 +3,7 @@
   <name>Auto Hunt Tweaks</name>
   <author>Cruesoe</author>
   <packageId>cruesoe.autohuntnumberspatch</packageId>
-  <modVersion IgnoreIfNoMatchingField="True">260913</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">261016</modVersion>
   <supportedVersions>
     <li>1.6</li>
     <li>1.7</li>

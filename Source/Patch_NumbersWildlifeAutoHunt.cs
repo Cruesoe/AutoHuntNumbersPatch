@@ -13,9 +13,7 @@ public static class Patch_NumbersWildlifeAutoHunt
     private const string AutoHuntPackageId = "Snues.AutoHunt";
     private const string AutoHuntModTypeName = "AutoHunt.AutoHuntMod";
 
-    // Auto Hunt replaces the vanilla Wildlife tab with this class and draws its own toggle at
-    // this fixed Rect (WildlifeTabWithToggle.DoWindowContents). We add a settings cog next to it,
-    // or (if the user opts in) hide it and redraw the toggle at the bottom instead.
+    // Auto Hunt replaces the vanilla Wildlife tab with this class and draws its toggle at a fixed Rect; a settings cog goes next to it, or the toggle moves to the bottom when opted in.
     internal const string AutoHuntWildlifeTabTypeName = "AutoHunt.WildlifeTabWithToggle";
     internal const float NativeCheckboxX = 5f;
     internal const float NativeCheckboxY = 5f;
@@ -26,9 +24,7 @@ public static class Patch_NumbersWildlifeAutoHunt
     private const float Pad = 6f;
     private const float Gap = 6f;
 
-    // Match Auto Tame's own Wildlife-tab button row so both sit on the same line when Numbers is
-    // open (or when Auto Tame draws its own button on the vanilla tab): left side for Auto Tame,
-    // right side (this row) for Auto Hunt.
+    // Matches Auto Tame's Wildlife-tab button row: Auto Tame on the left, Auto Hunt on the right.
     private const float SharedRowOffsetY = 40f;
     private const float SharedRowHeight = 32f;
 
@@ -61,14 +57,12 @@ public static class Patch_NumbersWildlifeAutoHunt
             return false;
         }
 
-        // Optional: only used to redraw on Numbers' wild animals table when Numbers is also active.
+        // Only used when Numbers is active.
         NumbersWildlifeTable.TryInit();
         return true;
     }
 
-    // Patching Numbers' own DoWindowContents would run its static constructor, which reads
-    // Find.World and throws at startup. Its override always calls this base method, so hook
-    // that instead and filter on the instance.
+    // Patching Numbers' own DoWindowContents runs its static constructor, which throws at startup; its override calls this base method, so this patches that and filters on the instance.
     public static MethodBase TargetMethod()
     {
         return AccessTools.DeclaredMethod(typeof(MainTabWindow_PawnTable), nameof(MainTabWindow_PawnTable.DoWindowContents));
@@ -85,17 +79,13 @@ public static class Patch_NumbersWildlifeAutoHunt
         }
         else if (autoHuntWildlifeTabType != null && autoHuntWildlifeTabType.IsInstanceOfType(__instance))
         {
-            // When forcing the bottom position, Patch_AutoHuntWildlifeTabForceBottom hides the
-            // native toggle and redraws the whole row after it, so skip the cog here to avoid
-            // drawing it twice.
+            // With the bottom position forced, Patch_AutoHuntWildlifeTabForceBottom draws the cog with the whole row.
             if (!AutoHuntTweaksMod.Settings.ForceAutoHuntBottom)
                 DrawSettingsCogNextToNativeToggle();
         }
     }
 
-    // Draws Auto Hunt's toggle+cog right-justified on the shared bottom row (matching Auto
-    // Tame's own left-justified button). Used both on Numbers' wild animals table and, when the
-    // user opts in, on Auto Hunt's own vanilla Wildlife tab.
+    // Draws Auto Hunt's toggle and cog right-justified on the shared bottom row: on Numbers' table, or on Auto Hunt's own tab when opted in.
     internal static void DrawBottomRightRow(Rect rect)
     {
         var settings = autoHuntSettingsField?.GetValue(null);
@@ -183,11 +173,7 @@ public static class Patch_NumbersWildlifeAutoHunt
     }
 }
 
-// Optional (Mod Settings > Auto Hunt Tweaks > "Always show Auto Hunt controls at the bottom"):
-// hides Auto Hunt's native top-left toggle on its own vanilla Wildlife tab and redraws it on the
-// shared bottom row instead, so it lands in the same place it would if Numbers were installed.
-// Patched directly, unlike MainTabWindow_PawnTable.DoWindowContents above — this is Auto Hunt's
-// own compiled override, so there's no static-constructor hazard from patching it.
+// With "Always show Auto Hunt controls at the bottom" on, hides Auto Hunt's top-left toggle on its own Wildlife tab and redraws it on the bottom row.
 [HarmonyPatch]
 public static class Patch_AutoHuntWildlifeTabForceBottom
 {
